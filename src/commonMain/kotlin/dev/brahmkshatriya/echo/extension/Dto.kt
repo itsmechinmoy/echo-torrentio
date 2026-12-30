@@ -63,6 +63,7 @@ data class DetailsByIdData(
 
 @Serializable
 data class AnilistMedia(
+    val isAdult: Boolean? = null,
     val id: Int? = null,
     val siteUrl: String? = null,
     val title: AnilistTitle? = null,
@@ -223,68 +224,53 @@ data class KitsuRelationshipData(
 // ============================== Cinemeta ==============================
 
 @Serializable
-data class CinemetaSearchResponse(
-    val query: String? = null,
-    val metas: List<CinemetaMeta>? = null,
-)
+data class CatalogResponse(val metas: List<AioMeta>? = null)
 
 @Serializable
-data class CinemetaMeta(
+data class AioMeta(
     val id: String? = null,
-    @SerialName("imdb_id")
-    val imdbId: String? = null,
     val type: String? = null,
     val name: String? = null,
     val poster: String? = null,
-    val background: String? = null,
-    val releaseInfo: String? = null,
     val description: String? = null,
-    val genres: List<String>? = null,
-    val imdbRating: String? = null,
 )
 
 @Serializable
-data class CinemetaMetaDetailResponse(
-    val meta: CinemetaMetaDetail? = null,
-)
+data class AioMetaDetailResponse(val meta: AioMetaDetail? = null)
 
 @Serializable
-data class CinemetaMetaDetail(
-    val id: String? = null,
-    @SerialName("imdb_id")
-    val imdbId: String? = null,
+data class AioMetaDetail(
     val type: String? = null,
     val name: String? = null,
     val poster: String? = null,
     val background: String? = null,
     val description: String? = null,
-    val genres: List<String>? = null,
-    val cast: List<String>? = null,
-    val director: List<String>? = null,
-    val writer: List<String>? = null,
-    val imdbRating: String? = null,
-    val status: String? = null,
     val released: String? = null,
-    val runtime: String? = null,
-    val videos: List<CinemetaVideo>? = null,
+    val kitsuId: String? = null,
+    @SerialName("kitsu_id") val kitsuIdSnake: String? = null,
+    @SerialName("imdb_id") val imdbId: String? = null,
+    val videos: List<AioVideo>? = null,
+    @SerialName("app_extras") val appExtras: AppExtras? = null,
 )
 
 @Serializable
-data class CinemetaVideo(
+data class AppExtras(val seasonPosters: Map<String, String?>? = null)
+
+@Serializable
+data class AioVideo(
     val id: String? = null,
     val name: String? = null,
+    val title: String? = null,
     val season: Int? = null,
     val number: Int? = null,
     val episode: Int? = null,
     val firstAired: String? = null,
     val released: String? = null,
-    val thumbnail: String? = null,
+    val available: Boolean? = null,
     val overview: String? = null,
     val description: String? = null,
-    val rating: String? = null,
+    val thumbnail: String? = null,
 )
-
-// ============================== Torrentio Streams ==============================
 
 @Serializable
 data class StreamDataTorrent(

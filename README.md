@@ -6,10 +6,10 @@ An extension for [Echo](https://github.com/brahmkshatriya/echo) to browse, searc
 
 - **Unified Anime + Movies + TV Series**:
   - **Anime**: Catalog, search, and rich details via **AniList GraphQL**, episode metadata and TVDB artwork via **Ani.zip**, and episode mappings via **Kitsu**.
-  - **Movies & TV Series**: Catalog, search, and full episode listings via **Cinemeta** and **IMDb**.
-- **Embedded Torrent Server (Zero App-Side Changes)**:
-  - Powered by Dantotsu's high-performance torrent streaming engine using `org.libtorrent4j`.
-  - Serves torrent streams over a local HTTP server with HTTP Range requests (`206 Partial Content`), an adaptive 20MB rolling lookahead window, and 1% Head + 1% Tail pre-buffering (moov atom / Matroska Cues) for instant, stutter-free playback directly inside Echo's standard ExoPlayer.
+  - **Movies & TV Series**: Catalog, search, and full episode listings via **AIOMetadata**.
+- **Built-in Torrent Streaming**:
+  - A small Kotlin BitTorrent client (trackers, DHT, piece verification, seeking) that feeds Echo's player directly.
+  - Download only: no seeding, encryption or uTP. Not available on Echo for web.
 - **Debrid Provider Support**:
   - Stream direct high-speed HTTPS links from **RealDebrid**, **AllDebrid**, **Premiumize**, **DebridLink**, or **TorBox** when configured in extension settings.
 - **Home Feed**:
@@ -22,18 +22,13 @@ An extension for [Echo](https://github.com/brahmkshatriya/echo) to browse, searc
   - Debrid API Key / Token input.
   - Preferred Anime Title Language (`Romaji`, `English`, `Native`).
 
-## Development & Testing
+## Development
+Requires JDK 21.
 
-### Local Testing
-Run unit tests:
 ```bash
-./gradlew ext:test
+./gradlew wasmWasiWasmtimeTest echoCheck echoPackage
 ```
-
-### Build Extension JAR & Android APK
-```bash
-./gradlew ext:shadowJar app:assembleDebug
-```
+The package is written to `build/echo/`.
 
 ## Author
 
