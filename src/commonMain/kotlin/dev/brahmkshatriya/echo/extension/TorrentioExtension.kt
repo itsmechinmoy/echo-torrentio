@@ -144,7 +144,7 @@ val torrentio = extension {
 
     fun animeAlbum(media: AnilistMedia): Album? {
         val id = media.id ?: return null
-        if (media.isAdult == true) return null
+        if (media.isAdult) return null
         val title = media.title?.preferredTitle(titleLanguage.value)?.takeIf { it.isNotBlank() }
             ?: media.title?.romaji ?: return null
         return Album(
@@ -153,7 +153,7 @@ val torrentio = extension {
             description = clean(media.description),
             cover = (media.coverImage?.extraLarge ?: media.coverImage?.large)?.toImageSource(),
             artists = media.studios?.nodes?.mapNotNull { it.name }?.map { Artist(it, it) }.orEmpty(),
-            actions = listOf(ItemAction.Share),
+            actions = setOf(ItemAction.Share),
             extras = mapOf(
                 "format" to media.format.orEmpty(),
                 "episodes" to media.episodes?.toString().orEmpty(),
@@ -203,7 +203,7 @@ val torrentio = extension {
             title = meta.name ?: return null,
             description = meta.description,
             cover = meta.poster?.toImageSource(),
-            actions = listOf(ItemAction.Share),
+            actions = setOf(ItemAction.Share),
         )
     }
 
@@ -230,7 +230,7 @@ val torrentio = extension {
             description = detail.description ?: fallback.description,
             cover = (poster?.ifBlank { null } ?: detail.poster)?.toImageSource() ?: fallback.cover,
             background = detail.background?.ifBlank { null }?.toImageSource(),
-            actions = listOf(ItemAction.Share),
+            actions = setOf(ItemAction.Share),
         )
     }
 
@@ -261,7 +261,7 @@ val torrentio = extension {
         album = album,
         durationMs = durationMs,
         description = description ?: album.description,
-        actions = listOf(ItemAction.Share),
+        actions = setOf(ItemAction.Share),
         extras = extras + ("title" to album.title),
     )
 

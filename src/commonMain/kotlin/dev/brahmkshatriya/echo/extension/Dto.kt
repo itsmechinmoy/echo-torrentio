@@ -63,7 +63,6 @@ data class DetailsByIdData(
 
 @Serializable
 data class AnilistMedia(
-    val isAdult: Boolean? = null,
     val id: Int? = null,
     val siteUrl: String? = null,
     val title: AnilistTitle? = null,
