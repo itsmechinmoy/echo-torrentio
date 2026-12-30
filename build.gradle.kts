@@ -15,6 +15,7 @@ echoExtensionRepo {
     extension("torrentio") {
         name = "Torrentio"
         description = "Stream Anime, Movies, and TV Series via Torrentio torrents and Debrid providers."
+        icon = "icon.png"
         tags("video", "torrent")
 
         permissions {
